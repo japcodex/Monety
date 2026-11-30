@@ -4,16 +4,21 @@ class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
+Widget build(BuildContext context) {
+  return Scaffold(
+    body: SafeArea(
+      child: Column(
         children: [
-          ElevatedButton(
-            onPressed: () {}, 
-            child: const Text('Get Started')
-            )
+          Align(
+            alignment: Alignment.center,
+            child: ElevatedButton(
+              onPressed: () {},
+              child: const Text('Get Started'),
+            ),
+          ),
         ],
       ),
+      )
     );
-  }
+  } 
 }

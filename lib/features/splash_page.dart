@@ -28,5 +28,3 @@ class SplashPage extends StatelessWidget {
     );
   }
 }
-
-// 0c1821-1b2a41-324a5f
