@@ -163,7 +163,9 @@ class MainScreen extends StatelessWidget {
                                     color: Colors.greenAccent,
                                     size: 18,
                                   ),
-                                  const SizedBox(width: 6), // Espaço entre ícone e texto
+                                  const SizedBox(
+                                    width: 6,
+                                  ), // Espaço entre ícone e texto
                                   Text(
                                     'Entrada',
                                     style: TextStyle(
@@ -199,7 +201,9 @@ class MainScreen extends StatelessWidget {
                                     color: Colors.redAccent,
                                     size: 18,
                                   ),
-                                  const SizedBox(width: 6), // Espaço entre ícone e texto
+                                  const SizedBox(
+                                    width: 6,
+                                  ), // Espaço entre ícone e texto
                                   Text(
                                     'Saída',
                                     style: TextStyle(
@@ -229,7 +233,7 @@ class MainScreen extends StatelessWidget {
                 ),
               ),
               Row(),
-              const SizedBox(height: 20,),
+              const SizedBox(height: 28),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -240,19 +244,64 @@ class MainScreen extends StatelessWidget {
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
                       color: AppColors.white,
-                      ),
+                    ),
                   ),
-                  Text(
-                    'View All',
-                    style: TextStyle(
-                      fontFamily: 'Nunito',
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.grey,
+                  GestureDetector(
+                    onTap: () {},
+                    child: Text(
+                      'View All',
+                      style: TextStyle(
+                        fontFamily: 'Nunito',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        color: const Color.fromARGB(255, 172, 172, 172),
                       ),
+                    ),
                   ),
                 ],
-              )
+              ),
+              const SizedBox(height: 8),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: 3,
+                  itemBuilder: (context, int i) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 16.0),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: AppColors.charcoalBlue,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 50,
+                                height: 50,
+                                decoration: BoxDecoration(
+                                  color: AppColors.inkBlack,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              SizedBox(width: 10),
+                              Text(
+                                'Comida',
+                                style: TextStyle(
+                                  fontFamily: 'Nunito',
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
             ],
           ),
         ),
