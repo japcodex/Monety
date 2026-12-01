@@ -124,8 +124,8 @@ class MainScreen extends StatelessWidget {
                   ),
                 ),
                 child: Column(
-                    children: [
-                    const  SizedBox(height: 20,),
+                  children: [
+                    const SizedBox(height: 30),
                     Text(
                       'Total:',
                       style: TextStyle(
@@ -139,14 +139,120 @@ class MainScreen extends StatelessWidget {
                       'R\$ 2754,85',
                       style: TextStyle(
                         fontFamily: 'Nunito',
-                        fontSize: 48,
+                        fontSize: 56,
                         fontWeight: FontWeight.w900,
                         color: AppColors.white,
                       ),
                     ),
-                    ],
+                    const SizedBox(height: 30),
+
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 28),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          // Lado Esquerdo: Entrada
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Row coloca o ícone e o texto lado a lado
+                              Row(
+                                children: [
+                                  Icon(
+                                    CupertinoIcons.arrow_up_circle_fill, // Flecha para cima
+                                    color: Colors.greenAccent,
+                                    size: 18,
+                                  ),
+                                  const SizedBox(width: 6), // Espaço entre ícone e texto
+                                  Text(
+                                    'Entrada',
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Text(
+                                'R\$ 1847,50',
+                                style: TextStyle(
+                                  fontFamily: 'Nunito',
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          // Lado Direito: Saída
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              // Row coloca o ícone e o texto lado a lado
+                              Row(
+                                children: [
+                                  Icon(
+                                    CupertinoIcons.arrow_down_circle_fill, // Flecha para baixo
+                                    color: Colors.redAccent,
+                                    size: 18,
+                                  ),
+                                  const SizedBox(width: 6), // Espaço entre ícone e texto
+                                  Text(
+                                    'Saída',
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Text(
+                                'R\$ 907,35',
+                                style: TextStyle(
+                                  fontFamily: 'Nunito',
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
+              Row(),
+              const SizedBox(height: 20,),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Transações',
+                    style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.white,
+                      ),
+                  ),
+                  Text(
+                    'View All',
+                    style: TextStyle(
+                      fontFamily: 'Nunito',
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.grey,
+                      ),
+                  ),
+                ],
+              )
             ],
           ),
         ),
