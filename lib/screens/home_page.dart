@@ -1,3 +1,4 @@
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:monety/common/app_colors.dart';
@@ -12,19 +13,24 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  var wigetList = [
-    MainScreen(), 
-    StatScreen()
-  ];
+  int index = 0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.prussianBlue,
-      appBar: AppBar(),
+
       bottomNavigationBar: ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(30),
+        ),
         child: BottomNavigationBar(
-          onTap: (value) {},
+          currentIndex: index,
+          onTap: (value) {
+            setState(() {
+              index = value;
+            });
+          },
           backgroundColor: AppColors.inkBlack,
           selectedItemColor: AppColors.charcoalBlue,
           unselectedItemColor: AppColors.white,
@@ -43,14 +49,21 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+
+      floatingActionButtonLocation:
+          FloatingActionButtonLocation.centerDocked,
+
       floatingActionButton: FloatingActionButton(
         onPressed: () {},
         backgroundColor: AppColors.charcoalBlue,
         shape: const CircleBorder(),
-        child: const Icon(CupertinoIcons.add, color: AppColors.white),
+        child: const Icon(
+          CupertinoIcons.add,
+          color: AppColors.white,
+        ),
       ),
-      body: const MainScreen(),
+
+      body: index == 0 ? MainScreen() : StatScreen(),
     );
   }
 }
