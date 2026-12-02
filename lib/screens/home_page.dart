@@ -1,11 +1,21 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:monety/common/app_colors.dart';
-import 'package:monety/onboarding/main_screen.dart';
+import 'package:monety/screens/main_page.dart';
+import 'package:monety/screens/stats.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  var wigetList = [
+    MainScreen(), 
+    StatScreen()
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -14,6 +24,7 @@ class HomePage extends StatelessWidget {
       bottomNavigationBar: ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
         child: BottomNavigationBar(
+          onTap: (value) {},
           backgroundColor: AppColors.inkBlack,
           selectedItemColor: AppColors.charcoalBlue,
           unselectedItemColor: AppColors.white,
@@ -37,11 +48,8 @@ class HomePage extends StatelessWidget {
         onPressed: () {},
         backgroundColor: AppColors.charcoalBlue,
         shape: const CircleBorder(),
-        child: const Icon(
-          CupertinoIcons.add,
-          color: AppColors.white,
-          )
-        ),
+        child: const Icon(CupertinoIcons.add, color: AppColors.white),
+      ),
       body: const MainScreen(),
     );
   }

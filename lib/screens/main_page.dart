@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:monety/common/app_colors.dart';
+import 'package:monety/data/data.dart';
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
@@ -253,8 +254,8 @@ class MainScreen extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: 'Nunito',
                         fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                        color: const Color.fromARGB(255, 172, 172, 172),
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.grey,
                       ),
                     ),
                   ),
@@ -263,36 +264,70 @@ class MainScreen extends StatelessWidget {
               const SizedBox(height: 8),
               Expanded(
                 child: ListView.builder(
-                  itemCount: 3,
+                  itemCount: transactionsData.length,
                   itemBuilder: (context, int i) {
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 16.0),
                       child: Container(
                         decoration: BoxDecoration(
-                          color: AppColors.charcoalBlue,
+                          color: AppColors.deepSpace,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Container(
-                                width: 50,
-                                height: 50,
-                                decoration: BoxDecoration(
-                                  color: AppColors.inkBlack,
-                                  shape: BoxShape.circle,
-                                ),
+                              Row(
+                                children: [
+                                  Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      Container(
+                                        width: 50,
+                                        height: 50,
+                                        decoration: BoxDecoration(
+                                          color: transactionsData[i]['color'],
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
+                                      transactionsData[i]['icon'],
+                                    ],
+                                  ),
+                                  SizedBox(width: 10),
+                                  Text(
+                                    transactionsData[i]['name'],
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.white,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              SizedBox(width: 10),
-                              Text(
-                                'Comida',
-                                style: TextStyle(
-                                  fontFamily: 'Nunito',
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.white,
-                                ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Text(
+                                    transactionsData[i]['totalAmount'],
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.white,
+                                    ),
+                                  ),
+                                  Text(
+                                    transactionsData[i]['date'],
+                                    style: TextStyle(
+                                      fontFamily: 'Nunito',
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.grey,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
